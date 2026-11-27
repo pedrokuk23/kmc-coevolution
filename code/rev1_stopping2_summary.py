@@ -59,6 +59,35 @@ for (noise, margin, kind), rr in sorted(groups.items()):
             ags, ems, chs = map(np.array, (ags, ems, chs)); ob = np.abs(ems) > 2 * chs
             rec["criterion_refit_2s"] = dict(share_outside=float(ob.mean()), agree_outside=float(ags[ob].mean()), agree_inside=float(ags[~ob].mean()),
                                              s_median=float(np.median(chs)))
+            # revision 2 (R1.1-R1.2): the criterion on DISTINCT fits. Between re-fits the K_need estimate is repeated at
+            # every decision point; here s3 is the sample standard deviation (ddof = 1) of the last three distinct
+            # estimates (re-fits), defined from the third re-fit on. Denominators are reported, the agreement of the
+            # decisions where s3 is not yet defined, a band widened by an allowance for the drift of the estimation
+            # bias (2 s3 + 0.03), and the decisions grouped by stage (cost) with the signed error of K_need_hat.
+            A_, E_, S_, C_, B_, AE_ = [], [], [], [], [], []
+            for r in rr:
+                fits = []
+                for d in r["decisions"]:
+                    if not fits or abs(d["Kneed_hat"] - fits[-1]) > 1e-12: fits.append(d["Kneed_hat"])
+                    A_.append(d["a"] == d["a_true"]); E_.append(abs(d["Kh"] - d["Kneed_hat"])); C_.append(d["c"])
+                    S_.append(float(np.std(fits[-3:], ddof=1)) if len(fits) >= 3 else np.nan)
+                    B_.append(d["Kneed_hat"] - d["Kneed"]); AE_.append(abs(d["Kneed_hat"] - d["Kneed"]))
+            A_, E_, S_, C_, B_, AE_ = map(np.array, (A_, E_, S_, C_, B_, AE_)); dfd = np.isfinite(S_)
+            o1 = dfd & (E_ > 2 * S_); o2 = dfd & (E_ > 2 * S_ + 0.03)
+            st = []
+            for lo, hi in ((0, 9), (9, 15), (15, 21), (21, 999)):
+                m = dfd & (C_ >= lo) & (C_ < hi)
+                if m.any():
+                    st.append(dict(c=[lo, hi], n=int(m.sum()), share_outside=float(o1[m].mean()), agree_outside=float(A_[m & o1].mean()) if (m & o1).any() else None,
+                                   agree_inside=float(A_[m & ~o1].mean()) if (m & ~o1).any() else None, bias_median=float(np.median(B_[m])),
+                                   s3_median=float(np.median(S_[m])), share_err_gt_2s3=float(np.mean(AE_[m] > 2 * S_[m]))))
+            rec["criterion_distinct3"] = dict(n_all=int(len(A_)), agree_all=float(A_.mean()), n_defined=int(dfd.sum()), agree_defined=float(A_[dfd].mean()),
+                n_undefined=int((~dfd).sum()), agree_undefined=float(A_[~dfd].mean()), share_outside=float(o1[dfd].mean()),
+                agree_outside=float(A_[o1].mean()), agree_inside=float(A_[dfd & ~o1].mean()), s3_median=float(np.median(S_[dfd])),
+                share_err_gt_2s3=float(np.mean(AE_[dfd] > 2 * S_[dfd])),
+                drift=dict(share_outside=float(o2[dfd].mean()), agree_outside=float(A_[o2].mean()), agree_inside=float(A_[dfd & ~o2].mean())), stages=st)
+            # denominators of the first-round criterion (repeats counted): defined when the window holds > 2 estimates
+            rec["criterion_refit_2s"]["n_defined"] = int(len(ags)); rec["criterion_refit_2s"]["agree_defined"] = float(ags.mean())
             rec["Kneed_abs_error_median"] = float(np.median([abs(d["Kneed_hat"] - d["Kneed"]) for d in D]))
     out["conditions"][f"{noise}|{margin}|{kind}"] = rec
 # Information-matched comparison (second round): headroom with estimated coefficients against the same rule with the

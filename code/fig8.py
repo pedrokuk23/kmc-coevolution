@@ -9,10 +9,10 @@ W, H = 106, 140
 fig = plt.figure(figsize=(3.3, 3.3 * H / W))
 ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(0, H); ax.axis("off")
 
-def box(x, y, w, h, t, fc="#F4F4F2", ec="#6B6B6B", bold=False, tc="black"):
+def box(x, y, w, h, t, fc="#F4F4F2", ec="#6B6B6B", bold=False, tc="black", fs=None):
     ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle="round,pad=0,rounding_size=1.5",
                                 fc=fc, ec=ec, lw=0.7))
-    ax.text(x, y, t, ha="center", va="center", fontweight="bold" if bold else "normal", color=tc, linespacing=1.25)
+    ax.text(x, y, t, ha="center", va="center", fontweight="bold" if bold else "normal", color=tc, linespacing=1.25, fontsize=fs)
 
 def dia(x, y, w, h, t):
     ax.add_patch(Polygon([(x - w / 2, y), (x, y + h / 2), (x + w / 2, y), (x, y - h / 2)], closed=True,
@@ -29,39 +29,50 @@ def arr(pts, dashed=False, color="#333333"):
 def lab(x, y, t, ha="left"):
     ax.text(x, y, t, ha=ha, va="center", style="italic", color="#444444", fontsize=6.2)
 
-# nodes
-box(50, 133, 70, 8, "Priors from public data (Table 11, step 2)", fc="#ECECEC")
-box(50, 120, 80, 10, "Define claim, target region $X_f$, and cost,\nschedule, and exposure limits")
-box(50, 107, 80, 8, "Assess $K$, $M$, and cumulative cost (Table 11, step 1)")
-box(50, 94, 80, 10, "Fit rates and ceilings of (8)–(10); update $\\bar{K}$, $\\bar{M}$,\nand $K_\\mathrm{need}$ (Table 6, step 2; Table 11, steps 3–4)")
-dia(50, 79, 32, 14, "$x \\in X_f$,\nconfirmed (6)?")
-box(84, 79, 24, 9, "Decision\ncheckpoint", fc="#1F3A5F", ec="#1F3A5F", bold=True, tc="white")
-box(16, 79, 30, 11, "Reduce exposure,\nbuild knowledge,\nor re-approve (3b)", fc="#F4F4F2")
-box(50, 66, 64, 9, "Screen (4): cost, schedule, $h_i$, exposure;\nretain admissible activities (step 0)", fc="#FFFFFF", ec="#1F3A5F")
-dia(50, 51, 36, 16, "$M < M_\\mathrm{req}$ and\n$K \\geq K_\\mathrm{need}$?")
-dia(16, 51, 28, 12, "Hazard\nwithin limit?")
-box(16, 37, 26, 9, "Integrated\ntest T (step 3)", fc="#F7E1D3", ec="#C8572A")
-box(84, 51, 28, 20, "Most productive\nadmissible S, E,\nor T, net of shock\n(step 4; T if no\nother step, 6)", fc="#DCE8F3", ec="#1D5B8F")
-box(50, 24, 80, 8, "Execute; record result, cost, and any shock")
-box(50, 9, 80, 9, "Track fitted coefficients across projects and\nprocess changes (Table 11, step 6)", fc="#ECECEC")
+# nodes (Table 6 order: step 0 screen, step 2 fit, step 6 acceptance, steps 3/3b, step 4, step 5)
+box(50, 135, 70, 7, "Priors from public data (Table 11, step 2)", fc="#ECECEC")
+box(50, 124, 80, 9, "Define claim, target region $X_f$, and cost,\nschedule, and exposure limits")
+box(50, 113, 80, 7, "Assess $K$, $M$, and cumulative cost (Table 11, step 1)")
+box(50, 102.5, 80, 9, "Fit (8)–(10); update $\\bar{K}$, $\\bar{M}$, $K_{need}$\n(Table 6, step 2; Table 11, steps 3–4)")
+box(50, 92, 80, 8, "Keep admissible activities (step 0); if data coverage\ndoes not track $M$, use the model with $D$ (step 0a)")
+dia(50, 79, 30, 12, "$x \\in X_f$?")
+box(85.6, 79, 28.5, 10, "Outside review of\nthe record (step 6)", fc="#DDE5EF", ec="#1F3A5F", fs=5.4)
+dia(85.6, 65, 25, 11, "Target +\nmargin met?")
+box(61.5, 65, 17, 9, "Accept:\ncheckpoint", fc="#1F3A5F", ec="#1F3A5F", tc="white")
+box(85.6, 52.5, 27.2, 7, "Reading joins the\nfit (re-fit, step 2)", fc="#E8EDF4", ec="#1F3A5F", fs=6.0)
+dia(85.6, 41.5, 24, 10, "Still in $X_f$?")
+box(85.6, 29.5, 27.2, 8, "T if admissible,\nelse best S or E", fc="#E8EDF4", ec="#1F3A5F", fs=6.0)
+dia(50, 50, 36, 14, "$M < M_{req}$ and\n$K \\geq K_{need}$?")
+dia(16, 50, 28, 12, "Hazard\nwithin limit?")
+box(16, 67.5, 27, 15, "Reduce exposure,\nbuild K to $K_{test}$,\nor re-approve\nlimit (3b)", fc="#F4F4F2", fs=6.2)
+box(16, 33, 26, 8, "Integrated\ntest T (step 3)", fc="#F7E1D3", ec="#C8572A")
+box(50, 32, 28, 11, "Best admissible\nS, E, or T, net of\nshock (step 4)", fc="#DCE8F3", ec="#1D5B8F")
+box(50, 17, 80, 8, "Execute; record result, cost, and any shock")
+box(50, 5, 80, 8, "Track coefficients across projects (Table 11, step 6)", fc="#ECECEC")
 
-# arrows, main spine
-arr([(50, 129), (50, 125)]); arr([(50, 115), (50, 111)]); arr([(50, 103), (50, 99)])
-arr([(50, 89), (50, 85)])
-arr([(65, 79), (72, 79)]); lab(66, 81.5, "yes")
-arr([(50, 73), (50, 70.5)]); lab(51.5, 72, "no")
-arr([(50, 61.5), (50, 59)])
-arr([(32, 51), (30, 51)]); lab(29.5, 55.0, "yes")
-arr([(68, 51), (70, 51)]); lab(68.2, 55.0, "no")
-arr([(16, 45), (16, 41.5)]); lab(17.5, 43.2, "yes")
-arr([(16, 57), (16, 73.5)]); lab(17.5, 59.5, "no")
-arr([(16, 84.5), (16, 89)])                     # 3b -> re-fit
-arr([(16, 32.5), (16, 28)])
-arr([(84, 41), (84, 28)])
+# arrows
+arr([(50, 131.5), (50, 128.5)]); arr([(50, 119.5), (50, 116.5)]); arr([(50, 109.5), (50, 107)]); arr([(50, 98), (50, 96)])
+arr([(50, 88), (50, 85)])
+arr([(65, 79), (72, 79)]); lab(66, 81.3, "yes")
+arr([(85.6, 74), (85.6, 70.5)])
+arr([(73.1, 65), (70, 65)]); lab(70.6, 67.2, "yes")
+arr([(85.6, 59.5), (85.6, 56)]); lab(86.8, 57.9, "no")
+arr([(85.6, 49), (85.6, 46.5)])
+arr([(85.6, 36.5), (85.6, 33.5)]); lab(86.8, 35.0, "yes")
+arr([(85.6, 25.5), (85.6, 21)])
+arr([(73.6, 41.5), (70.5, 41.5), (70.5, 50), (68, 50)]); lab(71.0, 39.6, "no")
+arr([(50, 73), (50, 57)]); lab(51.5, 71, "no")
+arr([(32, 50), (30, 50)]); lab(30.5, 52.5, "yes")
+arr([(50, 43), (50, 37.5)]); lab(51.5, 40.6, "no")
+arr([(16, 44), (16, 37)]); lab(17.5, 40.5, "yes")
+arr([(16, 56), (16, 60)]); lab(17.5, 58.0, "no")
+arr([(16, 75), (16, 88)])
+arr([(16, 29), (16, 21)])
+arr([(50, 26.5), (50, 21)])
 # loop back to assessment
-arr([(90, 24), (100, 24), (100, 107), (90, 107)], color="#C8572A")
-ax.text(102.2, 65, "reassess after each result or saturation (step 5)",
-        rotation=90, ha="left", va="center", color="#C8572A", fontsize=6.0)
-arr([(50, 20), (50, 13.5)], dashed=True, color="#777777")
+arr([(90, 17), (100, 17), (100, 113), (90, 113)], color="#C8572A")
+ax.text(102.2, 63, "reassess after each result or saturation (step 5)",
+        rotation=90, ha="left", va="center", color="#C8572A", fontsize=6.2)
+arr([(50, 13), (50, 9)], dashed=True, color="#777777")
 
 fig.savefig("../figures/Fig8.png"); fig.savefig("../figures/Fig8.pdf"); plt.close(fig)

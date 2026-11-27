@@ -21,6 +21,25 @@ Equation, table, figure and section numbers below refer to the article.
 | `figures/` | Figures 1–8 of the submitted article (vector PDF and 300-dpi PNG); in the revised article Fig4 is Fig. S3-1 and Fig5–Fig8 are Figs. 4–7 |
 | `supplementary/` | Supplementary Material S1: application guide (`.pdf`, `.docx`) and calibration and decision worksheet (`.xlsx`); Supplementary Material S2: documented programs (`.pdf`, `.docx`); Supplementary Material S3: studies added in revision (`.pdf`, `.docx`) |
 
+## Quick check
+
+`python3 code/tests/test_kmc.py` (a few minutes) checks the thresholds and their limit cases (λ_T = 0, m_l = 0, infeasible target), the admissibility filter of the headroom procedure, the reproduction of the tutorial calibration and Bayesian update, the denominators of the reliability criterion, and the conditions of Table S3-5b, without the Monte Carlo campaigns of `run_all.sh`.
+
+## Revision 2 (v1.2.0)
+
+Version 1.2.0 adds the studies made in response to the second round of review (manuscript Access-2026-60000); the experiments of v1.1.x and their results are unchanged, and the changes to the application package and documentation are listed below.
+
+| Script | Reviewer item | Output |
+|---|---|---|
+| `rev1_stopping2_summary.py` (extended) | Reliability criterion on distinct re-fits, denominators, estimation bias by stage (R1.1, R1.2); other results of `stopping2.json` unchanged | `rev1/stopping2.json` (`criterion_distinct3`) |
+| `rev2_proxy_check.py` | Applicability check of the proxy of Eq. (10) (Table 6, step 0a): switch to the optimum of the extended model when D − M > τ (R1.3) | `rev1/proxy_check.json` |
+| `rev2_bias.py` | Team bias shared by the confirming reviewer; margin, reconciliation, record-based review with sensitivity to its error, residual bias and margin (R1.4) | `rev1/bias_safeguards.json` |
+| `rev2_exposure_common.py` | Both forms of step 3b against a common benchmark (R1.5) | `rev1/exposure_common.json` |
+
+The application package was also revised: the workbook `supplementary/KMC_Worksheet.xlsx` (built by `code/guide/ws.py`) now flags an infeasible target (m_b + m_l < M_req) and the limit cases of K_need and K_haz, never recommends an activity whose hazard exceeds h_max or that the user screened out, records the validation-domain coverage D (step 0a), validates its inputs instead of reading missing data as zero, and documents its capacity, overrides and grid; the tutorial scripts use the shared `kmc_model.policy_procedure` (wait_haz=True), which changed only the h_max = 0.03 row of S1, Sec. 4.6; `tutorial/calib.py` uses `scipy.integrate.trapezoid`, so NumPy 1.26 suffices; `code/tests/test_kmc.py` adds quick regression checks.
+
+`fig8.py` draws the revised flowchart (Fig. 7 of the article): applicability check (step 0a), confirmation recomputed from the evidence record, and return to activity selection when a failed confirmation leaves the state outside the target (R1.6). In Supplementary Material S2 (`code/s2/build_s2.py`), the reference numbers now follow the article's current reference list (from [54] on, they had kept the numbering of the original submission). S2 also corrects the order of events after Apollo 6 (crewed flight approved before the fixes were verified on the ground), the attribution of the HTV-2 statement on thermal modeling, the date of the X-51A release [68], and the source of the Mueller memorandum [65], whose earlier web copy is no longer available. Supplementary Material S1 (Sections 1.1, 4.3, 4.5a, 4.6) and S3 (Tables S3-2c, S3-4b, S3-4c, S3-5b, S3-5c) were updated.
+
 ## Revision 1 (v1.1.0)
 
 Version 1.1.2 updates the flowchart (figures/Fig8, Fig. 7 of the revised article) and its copy in Supplementary Material S1, the cross-references of S1, and the policy labels of Fig. S3-1; code and results are unchanged. Version 1.1.1 keeps the code and results of 1.1.0; it packs the 6600 per-project records of `rev1_stopping2.py` into one file (`code/rev1/stopping2_runs.jsonl.gz`) and corrects the wording of Supplementary Materials S1 and S3.
@@ -95,7 +114,7 @@ runs every script in order (about 2 h on 2 cores for the submitted version and a
 | `calib_adaptive.py` | Estimation with re-fitting and re-planning after every assessment, with a weak prior; the policy sees the true state (`true`) or only the noisy assessments (`est`) (Sec. V-F) | `calib_adaptive.json`, `calib_adaptive_est.json` |
 | `fig1.py` … `fig8.py` | Figures 1–8 | `../figures/Fig1.pdf` … `Fig8.pdf` (and `.png`) |
 
-Monte Carlo runs use fixed seeds, so the numbers are reproducible on the same platform; other NumPy versions can change the last digit of Monte Carlo means.
+Monte Carlo runs use fixed seeds, so the numbers are reproducible on the same platform; other NumPy or SciPy builds can change the last digit of Monte Carlo means, and the unregularized least-squares fits of `analysis.py` (`fits` in `results.json`) and `calib_replicates.py` can settle in different local minima for the parameters that the assessments do not identify. In a rerun of `calib_replicates.py` with NumPy 2.5.4 and SciPy 1.18.1, the numbers used in the article (plans failing in 22 and 9 of 40 replications after four and eight assessments, median effective rank 5) and the costs in `results.json` were unchanged, while individual fitted parameters and some secondary statistics (e.g., the median excess after six assessments, 7.3% archived against 6.3%) differed.
 
 ### Supplementary Material S1
 

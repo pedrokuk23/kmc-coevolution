@@ -34,10 +34,7 @@ def path(pol):
     return pts
 Kn=d['Kneed']; HM=d['hmax']
 def hr(K,M,h):
-    hz=float(km.rates(K,M,"T",PN)[2])
-    if TGT[1]-M>0 and K>=Kn and hz<=HM: return "T"
-    if K<TGT[0] or K<Kn or hz>HM: return max("SET",key=lambda a_: float(km.rates(K,M,a_,PN)[0])-float(km.rates(K,M,a_,PN)[2])*PN["dK"])
-    return "T"
+    return km.policy_procedure(K,M,h,p=PN,tgt=TGT,haz_max=HM,wait_haz=True)   # shared implementation, hard limit
 g,V,pol,Q=km.solve_dp(p=PN,tgt=TGT); dpf=km.make_dp_policy(g,pol,Q)
 fig,ax=plt.subplots(figsize=(7.6,7.0))
 mm=np.linspace(0,1,50); ax.plot(np.minimum(1,PN['kb']+PN['kl']*mm),mm,":",color=BL,lw=2,label=r"simulation ceiling $\bar K(M)$")

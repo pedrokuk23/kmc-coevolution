@@ -1,5 +1,6 @@
 import numpy as np, json
 from scipy.optimize import minimize_scalar
+from scipy.integrate import trapezoid   # works with NumPy 1.26 and 2.x
 out={}
 # ---- 1. Rocket R (fictional): 8 flights, 2014-2024, first success on flight 8
 cf=2.0
@@ -13,7 +14,7 @@ r=minimize_scalar(nll,bounds=(0.01,20),method="bounded"); lam_mle=r.x
 g=np.linspace(0.05,8,4000)
 logprior=-0.5*((np.log(g)-np.log(0.9))/0.5)**2-np.log(g)
 loglik=np.array([-nll(l) for l in g])
-post=np.exp(logprior+loglik-np.max(logprior+loglik)); post/=np.trapezoid(post,g)
+post=np.exp(logprior+loglik-np.max(logprior+loglik)); post/=trapezoid(post,g)
 cdf=np.cumsum(post)*(g[1]-g[0])
 med=g[np.searchsorted(cdf,0.5)]; lo=g[np.searchsorted(cdf,0.05)]; hi=g[np.searchsorted(cdf,0.95)]
 out["rocket"]=dict(K=K.tolist(),lam_mle=lam_mle,lam_post_med=med,lam_post_90=[lo,hi])

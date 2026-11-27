@@ -20,11 +20,8 @@ out["D_x0"]={a:D(*X0,a) for a in "SET"}
 out["D_mid"]={a:D(0.60,0.25,a) for a in "SET"}
 # expected (no-shock) trajectory of the headroom procedure, logging every 2 BU
 def pol_hr(K,M,h):
-    hz=float(km.rates(K,M,"T",PN)[2])
-    if TGT[1]-M>0 and K>=Kn and hz<=HMAX: return "T"
-    if K<TGT[0] or K<Kn or hz>HMAX:
-        return max("SET",key=lambda a: float(km.rates(K,M,a,PN)[0])-float(km.rates(K,M,a,PN)[2])*PN["dK"])
-    return "T"
+    # Org X resolves step 3b by building knowledge until K >= K_test: the shared implementation with the hard limit
+    return km.policy_procedure(K,M,h,p=PN,tgt=TGT,haz_max=HMAX,wait_haz=True)
 K,M=X0; c=0.0; dc=0.1; log=[]; nxt=0.0; seq=[]
 while not km.in_target(K,M,TGT,tol=0.005) and c<100:
     a=pol_hr(K,M,{})
@@ -51,7 +48,10 @@ pols={"Optimal (DP)":dpf,"Headroom procedure":pol_hr,
 mc={}
 for k,f in pols.items():
     rng=np.random.default_rng(7); r=np.array([km.simulate(f,p=PN,tgt=TGT,x0=X0,rng=rng) for _ in range(1000)])
-    mc[k]=dict(mean=float(r[:,0].mean()),p90=float(np.percentile(r[:,0],90)),shocks=float(r[:,1].mean()),nr=float(np.mean(r[:,0]>=200)))
+    mc[k]=dict(mean=float(r[:,0].mean()),p90=float(np.percentile(r[:,0],90)),shocks=float(r[:,1].mean()),nr=float(np.mean(r[:,0]>=200)),
+               runs=len(r),over_budget_30=int(np.sum(r[:,0]>30)),over_budget_30_share=float(np.mean(r[:,0]>30)))
+    # nr (kept for the archived numbers): share of runs whose accrued cost reached the 200-BU simulation limit, i.e.
+    # stopped without reaching the target; it is inferred from cost >= 200, not from a terminal status
 out["mc"]=mc
 # one realized run with a shock
 for s in range(200):

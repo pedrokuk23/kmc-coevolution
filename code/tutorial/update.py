@@ -3,11 +3,7 @@ sys.path.insert(0,'..'); import kmc_model as km
 d=json.load(open('apply.json')); c0=json.load(open('calib.json'))
 PN=d['params']; TGT=tuple(d['tgt']); X0=tuple(d['x0']); HMAX=d['hmax']; Kn=d['Kneed']
 def pol(K,M,h):
-    hz=float(km.rates(K,M,"T",PN)[2])
-    if TGT[1]-M>0 and K>=Kn and hz<=HMAX: return "T"
-    if K<TGT[0] or K<Kn or hz>HMAX:
-        return max("SET",key=lambda a: float(km.rates(K,M,a,PN)[0])-float(km.rates(K,M,a,PN)[2])*PN["dK"])
-    return "T"
+    return km.policy_procedure(K,M,h,p=PN,tgt=TGT,haz_max=HMAX,wait_haz=True)   # shared implementation, hard limit
 rng=np.random.default_rng(d['run']['seed']); c,sh,tr=km.simulate(pol,p=PN,tgt=TGT,x0=X0,rng=rng,record=True)
 expo=0.0; nT=0; shT=0
 for (c1,K1,M1,a1),(c2,K2,M2,a2) in zip(tr[:-1],tr[1:]):

@@ -4,11 +4,7 @@ d=json.load(open('apply.json')); PN=d['params']; TGT=tuple(d['tgt']); X0=tuple(d
 def mk(hmax):
     Kn=km.K_need(PN,TGT)
     def f(K,M,h):
-        gM=TGT[1]-M; hz=float(km.rates(K,M,"T",PN)[2])
-        if gM>0 and K>=Kn and hz<=hmax: return "T"
-        if K<TGT[0] or K<Kn or hz>hmax:
-            return max("SET",key=lambda a: float(km.rates(K,M,a,PN)[0])-float(km.rates(K,M,a,PN)[2])*PN["dK"])
-        return "T"
+        return km.policy_procedure(K,M,h,p=PN,tgt=TGT,haz_max=hmax,wait_haz=True)   # shared implementation, hard limit
     return f
 res={}
 for hm in [0.03,0.05,0.07,0.10]:

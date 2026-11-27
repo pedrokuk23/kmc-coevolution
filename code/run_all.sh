@@ -39,4 +39,9 @@ GRIDS=36:0.25 python3 rev1_two_claims_conv2.py      # adds the dc check of Table
 python3 rev1_two_claims_final2.py                   # rev1/two_claims_final2.json (Sec. V-G)
 python3 rev1_eT.py                                  # rev1/eT_sweep.json (Sec. V-H)
 python3 rev1_launch_oos.py                          # rev1/launch_oos.json (S3.9, exploratory; not used in the article)
+# revision 2
+python3 rev2_proxy_check.py                         # rev1/proxy_check.json (Sec. V-H, Table S3-2c; needs rev1/valdata_env.json)
+python3 rev2_bias.py                                # rev1/bias_safeguards.json (Sec. V-F, Table S3-5b)
+python3 rev2_exposure_common.py                     # rev1/exposure_common.json (S1 Sec. 4.6, Table S3-5c; needs rev1/constrained.json)
 (cd s3 && python3 build_s3.py)                      # Supplementary Material S3 (.docx)
+python3 tests/test_kmc.py                           # quick regression checks

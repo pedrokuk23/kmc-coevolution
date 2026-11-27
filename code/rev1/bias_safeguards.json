@@ -1,0 +1,997 @@
+{
+ "runs": 600,
+ "bias": [
+  0.05,
+  0.05
+ ],
+ "C_CONF": 1.0,
+ "results": [
+  {
+   "sd_team": 0.0,
+   "review": "same team",
+   "rho": 1.0,
+   "sd_rev": 0.0,
+   "margin": 0.0,
+   "mean": 21.922000000000025,
+   "excess": -5.160466944025888,
+   "premature": 1.0,
+   "premature_ci95": [
+    0.9936380666717896,
+    1.0000000000000002
+   ],
+   "deficit_mean": 0.04802948118283023,
+   "reviews": 1.0366666666666666,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.0,
+   "review": "outside",
+   "rho": 1.0,
+   "sd_rev": 0.05,
+   "margin": 0.0,
+   "mean": 23.61550000000004,
+   "excess": 2.165997303318945,
+   "premature": 0.92,
+   "premature_ci95": [
+    0.8955248244456183,
+    0.939131151558685
+   ],
+   "deficit_mean": 0.03474929574773986,
+   "reviews": 1.7783333333333333,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.0,
+   "review": "outside+margin",
+   "rho": 1.0,
+   "sd_rev": 0.05,
+   "margin": 0.05,
+   "mean": 27.147000000000062,
+   "excess": 17.44406549906632,
+   "premature": 0.5,
+   "premature_ci95": [
+    0.46011913576597613,
+    0.5398808642340238
+   ],
+   "deficit_mean": 0.02369298249080808,
+   "reviews": 3.445,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.0,
+   "review": "reconcile",
+   "rho": 1.0,
+   "sd_rev": 0.05,
+   "margin": 0.0,
+   "mean": 23.898166666666707,
+   "excess": 3.388877272170099,
+   "premature": 0.8083333333333333,
+   "premature_ci95": [
+    0.7749153273166938,
+    0.8378281471309097
+   ],
+   "deficit_mean": 0.03597146294357305,
+   "reviews": 1.7316666666666667,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.0,
+   "review": "outside",
+   "rho": 0.5,
+   "sd_rev": 0.05,
+   "margin": 0.0,
+   "mean": 25.025333333333382,
+   "excess": 8.265255355507684,
+   "premature": 0.7383333333333333,
+   "premature_ci95": [
+    0.701725664866064,
+    0.7719084802474888
+   ],
+   "deficit_mean": 0.029859358485734663,
+   "reviews": 2.3466666666666667,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.0,
+   "review": "outside+margin",
+   "rho": 0.5,
+   "sd_rev": 0.05,
+   "margin": 0.05,
+   "mean": 29.964000000000087,
+   "excess": 29.631044999964118,
+   "premature": 0.23333333333333334,
+   "premature_ci95": [
+    0.20125178871091726,
+    0.26880790906412844
+   ],
+   "deficit_mean": 0.021256467919765303,
+   "reviews": 4.676666666666667,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.0,
+   "review": "reconcile",
+   "rho": 0.5,
+   "sd_rev": 0.05,
+   "margin": 0.0,
+   "mean": 25.55500000000006,
+   "excess": 10.55671322166869,
+   "premature": 0.5583333333333333,
+   "premature_ci95": [
+    0.5183519591152465,
+    0.5975724819964624
+   ],
+   "deficit_mean": 0.03227689573479862,
+   "reviews": 2.1766666666666667,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.0,
+   "review": "outside",
+   "rho": 0.0,
+   "sd_rev": 0.05,
+   "margin": 0.0,
+   "mean": 27.404833333333396,
+   "excess": 18.55951084801253,
+   "premature": 0.45666666666666667,
+   "premature_ci95": [
+    0.4172105868718559,
+    0.49667411401658906
+   ],
+   "deficit_mean": 0.023659837754772903,
+   "reviews": 3.305,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.0,
+   "review": "outside+margin",
+   "rho": 0.0,
+   "sd_rev": 0.05,
+   "margin": 0.05,
+   "mean": 33.652333333333445,
+   "excess": 45.587609687863015,
+   "premature": 0.08166666666666667,
+   "premature_ci95": [
+    0.06232329359267165,
+    0.10633285729193122
+   ],
+   "deficit_mean": 0.018969719733492135,
+   "reviews": 6.291666666666667,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.0,
+   "review": "reconcile",
+   "rho": 0.0,
+   "sd_rev": 0.05,
+   "margin": 0.0,
+   "mean": 27.830333333333414,
+   "excess": 20.400320140746707,
+   "premature": 0.265,
+   "premature_ci95": [
+    0.2312618207101891,
+    0.30172828795407003
+   ],
+   "deficit_mean": 0.02847171118259865,
+   "reviews": 2.7066666666666666,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.0,
+   "review": "record audit",
+   "rho": 0.0,
+   "sd_rev": 0.01,
+   "margin": 0.0,
+   "mean": 27.759500000000074,
+   "excess": 20.093879110816392,
+   "premature": 0.11333333333333333,
+   "premature_ci95": [
+    0.09038944351332592,
+    0.14119711826049028
+   ],
+   "deficit_mean": 0.00832435528506854,
+   "reviews": 3.485,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.0,
+   "review": "record audit",
+   "rho": 0.0,
+   "sd_rev": 0.01,
+   "margin": 0.02,
+   "mean": 30.341333333333424,
+   "excess": 31.263474392345625,
+   "premature": 0.0,
+   "premature_ci95": [
+    0.0,
+    0.006361933328210577
+   ],
+   "deficit_mean": 0.0,
+   "reviews": 4.7283333333333335,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.0,
+   "review": "record audit",
+   "rho": 0.0,
+   "sd_rev": 0.01,
+   "margin": 0.04,
+   "mean": 33.344666666666775,
+   "excess": 44.25657406138939,
+   "premature": 0.0,
+   "premature_ci95": [
+    0.0,
+    0.006361933328210577
+   ],
+   "deficit_mean": 0.0,
+   "reviews": 6.1866666666666665,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.0,
+   "review": "record audit",
+   "rho": 0.2,
+   "sd_rev": 0.01,
+   "margin": 0.02,
+   "mean": 29.131000000000082,
+   "excess": 26.02729848798404,
+   "premature": 0.02,
+   "premature_ci95": [
+    0.011477064060296744,
+    0.03463039193478542
+   ],
+   "deficit_mean": 0.007324729792995551,
+   "reviews": 4.233333333333333,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.0,
+   "review": "record audit",
+   "rho": 0.2,
+   "sd_rev": 0.01,
+   "margin": 0.04,
+   "mean": 31.8790000000001,
+   "excess": 37.915768373843825,
+   "premature": 0.0,
+   "premature_ci95": [
+    0.0,
+    0.006361933328210577
+   ],
+   "deficit_mean": 0.0,
+   "reviews": 5.568333333333333,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.0,
+   "review": "record audit",
+   "rho": 0.4,
+   "sd_rev": 0.01,
+   "margin": 0.02,
+   "mean": 28.01233333333341,
+   "excess": 21.18769332823811,
+   "premature": 0.21166666666666667,
+   "premature_ci95": [
+    0.18086757802703932,
+    0.2461344701922288
+   ],
+   "deficit_mean": 0.006339756191824016,
+   "reviews": 3.7716666666666665,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.0,
+   "review": "record audit",
+   "rho": 0.4,
+   "sd_rev": 0.01,
+   "margin": 0.04,
+   "mean": 30.601833333333428,
+   "excess": 32.39045634477158,
+   "premature": 0.0016666666666666668,
+   "premature_ci95": [
+    0.0002942606305477184,
+    0.009379799586568826
+   ],
+   "deficit_mean": 0.005140380115389642,
+   "reviews": 5.028333333333333,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.0,
+   "review": "record audit",
+   "rho": 0.0,
+   "sd_rev": 0.02,
+   "margin": 0.02,
+   "mean": 29.99216666666675,
+   "excess": 29.752900374218715,
+   "premature": 0.05,
+   "premature_ci95": [
+    0.03524504216014047,
+    0.07048069783524907
+   ],
+   "deficit_mean": 0.010477673675766663,
+   "reviews": 4.526666666666666,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.0,
+   "review": "record audit",
+   "rho": 0.0,
+   "sd_rev": 0.02,
+   "margin": 0.04,
+   "mean": 32.973000000000106,
+   "excess": 42.64865995140228,
+   "premature": 0.0016666666666666668,
+   "premature_ci95": [
+    0.0002942606305477184,
+    0.009379799586568826
+   ],
+   "deficit_mean": 0.016354856657188055,
+   "reviews": 5.98,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.0,
+   "review": "record audit",
+   "rho": 0.2,
+   "sd_rev": 0.02,
+   "margin": 0.02,
+   "mean": 28.786166666666748,
+   "excess": 24.535471450511714,
+   "premature": 0.15166666666666667,
+   "premature_ci95": [
+    0.1251867113882185,
+    0.18257876883043492
+   ],
+   "deficit_mean": 0.010988013707524157,
+   "reviews": 4.051666666666667,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.0,
+   "review": "record audit",
+   "rho": 0.2,
+   "sd_rev": 0.02,
+   "margin": 0.04,
+   "mean": 31.520333333333433,
+   "excess": 36.364095205820426,
+   "premature": 0.016666666666666666,
+   "premature_ci95": [
+    0.009077631854320565,
+    0.030405570362949667
+   ],
+   "deficit_mean": 0.008236613074437793,
+   "reviews": 5.385,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.0,
+   "review": "record audit",
+   "rho": 0.4,
+   "sd_rev": 0.02,
+   "margin": 0.02,
+   "mean": 27.743333333333407,
+   "excess": 20.02393845222055,
+   "premature": 0.3416666666666667,
+   "premature_ci95": [
+    0.30483209302025194,
+    0.3805158525336815
+   ],
+   "deficit_mean": 0.012799111315585374,
+   "reviews": 3.6283333333333334,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.0,
+   "review": "record audit",
+   "rho": 0.4,
+   "sd_rev": 0.02,
+   "margin": 0.04,
+   "mean": 30.248666666666754,
+   "excess": 30.862577421425065,
+   "premature": 0.07166666666666667,
+   "premature_ci95": [
+    0.05363865314483356,
+    0.0951447364063335
+   ],
+   "deficit_mean": 0.00901099356870127,
+   "reviews": 4.846666666666667,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.0,
+   "review": "record audit",
+   "rho": 0.0,
+   "sd_rev": 0.03,
+   "margin": 0.02,
+   "mean": 29.756333333333423,
+   "excess": 28.732632003980306,
+   "premature": 0.12666666666666668,
+   "premature_ci95": [
+    0.1024069915436168,
+    0.15567658534144715
+   ],
+   "deficit_mean": 0.01637807591510362,
+   "reviews": 4.411666666666667,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.0,
+   "review": "record audit",
+   "rho": 0.0,
+   "sd_rev": 0.03,
+   "margin": 0.04,
+   "mean": 32.72133333333345,
+   "excess": 41.55989299800298,
+   "premature": 0.025,
+   "premature_ci95": [
+    0.015207702971629591,
+    0.040836133690170466
+   ],
+   "deficit_mean": 0.010309670773589241,
+   "reviews": 5.851666666666667,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.0,
+   "review": "record audit",
+   "rho": 0.2,
+   "sd_rev": 0.03,
+   "margin": 0.02,
+   "mean": 28.509833333333408,
+   "excess": 23.33999091492487,
+   "premature": 0.25166666666666665,
+   "premature_ci95": [
+    0.21859625876513744,
+    0.28789683478787387
+   ],
+   "deficit_mean": 0.017749797443719836,
+   "reviews": 3.91,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.0,
+   "review": "record audit",
+   "rho": 0.2,
+   "sd_rev": 0.03,
+   "margin": 0.04,
+   "mean": 31.230333333333427,
+   "excess": 35.10948957739997,
+   "premature": 0.056666666666666664,
+   "premature_ci95": [
+    0.040831409938461835,
+    0.07814283761255156
+   ],
+   "deficit_mean": 0.012874974258673129,
+   "reviews": 5.236666666666666,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.0,
+   "review": "record audit",
+   "rho": 0.4,
+   "sd_rev": 0.03,
+   "margin": 0.02,
+   "mean": 27.45066666666673,
+   "excess": 18.757796220320365,
+   "premature": 0.41,
+   "premature_ci95": [
+    0.3713389211861813,
+    0.4498062268128966
+   ],
+   "deficit_mean": 0.01837378040603854,
+   "reviews": 3.4766666666666666,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.0,
+   "review": "record audit",
+   "rho": 0.4,
+   "sd_rev": 0.03,
+   "margin": 0.04,
+   "mean": 29.87033333333342,
+   "excess": 29.22582180273865,
+   "premature": 0.145,
+   "premature_ci95": [
+    0.11908364924459364,
+    0.17543332341843587
+   ],
+   "deficit_mean": 0.015065676583623299,
+   "reviews": 4.645,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.05,
+   "review": "same team",
+   "rho": 1.0,
+   "sd_rev": 0.0,
+   "margin": 0.0,
+   "mean": 24.078000000000042,
+   "excess": 4.1668769693342655,
+   "premature": 0.8283333333333334,
+   "premature_ci95": [
+    0.7960946647607413,
+    0.8563943323537339
+   ],
+   "deficit_mean": 0.03489743698144177,
+   "reviews": 1.8733333333333333,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.05,
+   "review": "outside",
+   "rho": 1.0,
+   "sd_rev": 0.05,
+   "margin": 0.0,
+   "mean": 23.989500000000042,
+   "excess": 3.7840059413507987,
+   "premature": 0.8233333333333334,
+   "premature_ci95": [
+    0.7907868034892458,
+    0.8517658129585115
+   ],
+   "deficit_mean": 0.03706260013345704,
+   "reviews": 1.835,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.05,
+   "review": "outside+margin",
+   "rho": 1.0,
+   "sd_rev": 0.05,
+   "margin": 0.05,
+   "mean": 27.2823333333334,
+   "excess": 18.029548125662554,
+   "premature": 0.4216666666666667,
+   "premature_ci95": [
+    0.38277346880846685,
+    0.4615565674129529
+   ],
+   "deficit_mean": 0.024551990952584837,
+   "reviews": 3.3316666666666666,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.05,
+   "review": "reconcile",
+   "rho": 1.0,
+   "sd_rev": 0.05,
+   "margin": 0.0,
+   "mean": 24.569333333333386,
+   "excess": 6.292496160474204,
+   "premature": 0.7083333333333334,
+   "premature_ci95": [
+    0.6707296388921605,
+    0.7432862222210851
+   ],
+   "deficit_mean": 0.037417756362785055,
+   "reviews": 1.7533333333333334,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.05,
+   "review": "outside",
+   "rho": 0.5,
+   "sd_rev": 0.05,
+   "margin": 0.0,
+   "mean": 25.425333333333388,
+   "excess": 9.995745877466899,
+   "premature": 0.6366666666666667,
+   "premature_ci95": [
+    0.5974251745713952,
+    0.674169230318894
+   ],
+   "deficit_mean": 0.029550945163824966,
+   "reviews": 2.4066666666666667,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.05,
+   "review": "outside+margin",
+   "rho": 0.5,
+   "sd_rev": 0.05,
+   "margin": 0.05,
+   "mean": 29.81733333333342,
+   "excess": 28.996531808579064,
+   "premature": 0.18666666666666668,
+   "premature_ci95": [
+    0.15751755292198125,
+    0.21980259196369742
+   ],
+   "deficit_mean": 0.019623118344298435,
+   "reviews": 4.456666666666667,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.05,
+   "review": "reconcile",
+   "rho": 0.5,
+   "sd_rev": 0.05,
+   "margin": 0.0,
+   "mean": 26.231500000000068,
+   "excess": 13.48340531693224,
+   "premature": 0.49666666666666665,
+   "premature_ci95": [
+    0.4568078894900112,
+    0.536567856732177
+   ],
+   "deficit_mean": 0.030660545190239363,
+   "reviews": 2.145,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.05,
+   "review": "outside",
+   "rho": 0.0,
+   "sd_rev": 0.05,
+   "margin": 0.0,
+   "mean": 27.39166666666674,
+   "excess": 18.502548868331424,
+   "premature": 0.38333333333333336,
+   "premature_ci95": [
+    0.345288431520886,
+    0.4228626862556966
+   ],
+   "deficit_mean": 0.023628430963474983,
+   "reviews": 3.1783333333333332,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.05,
+   "review": "outside+margin",
+   "rho": 0.0,
+   "sd_rev": 0.05,
+   "margin": 0.05,
+   "mean": 32.88433333333344,
+   "excess": 42.2650678857013,
+   "premature": 0.06166666666666667,
+   "premature_ci95": [
+    0.045067102283661675,
+    0.0838435259340696
+   ],
+   "deficit_mean": 0.019911336305676642,
+   "reviews": 5.798333333333333,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.05,
+   "review": "reconcile",
+   "rho": 0.0,
+   "sd_rev": 0.05,
+   "margin": 0.0,
+   "mean": 28.470333333333425,
+   "excess": 23.16910497588147,
+   "premature": 0.25666666666666665,
+   "premature_ci95": [
+    0.22334092583303983,
+    0.29308854838668935
+   ],
+   "deficit_mean": 0.025871155219053678,
+   "reviews": 2.6066666666666665,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.05,
+   "review": "record audit",
+   "rho": 0.0,
+   "sd_rev": 0.01,
+   "margin": 0.0,
+   "mean": 27.48900000000007,
+   "excess": 18.92363489534148,
+   "premature": 0.14333333333333334,
+   "premature_ci95": [
+    0.11756096265477348,
+    0.1736438831193501
+   ],
+   "deficit_mean": 0.00682738256568611,
+   "reviews": 3.2216666666666667,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.05,
+   "review": "record audit",
+   "rho": 0.0,
+   "sd_rev": 0.01,
+   "margin": 0.02,
+   "mean": 29.770000000000085,
+   "excess": 28.791757096813875,
+   "premature": 0.0,
+   "premature_ci95": [
+    0.0,
+    0.006361933328210577
+   ],
+   "deficit_mean": 0.0,
+   "reviews": 4.286666666666667,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.05,
+   "review": "record audit",
+   "rho": 0.0,
+   "sd_rev": 0.01,
+   "margin": 0.04,
+   "mean": 32.620333333333434,
+   "excess": 41.12294414120823,
+   "premature": 0.0,
+   "premature_ci95": [
+    0.0,
+    0.006361933328210577
+   ],
+   "deficit_mean": 0.0,
+   "reviews": 5.658333333333333,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.05,
+   "review": "record audit",
+   "rho": 0.2,
+   "sd_rev": 0.01,
+   "margin": 0.02,
+   "mean": 28.65666666666674,
+   "excess": 23.97522514402739,
+   "premature": 0.03833333333333333,
+   "premature_ci95": [
+    0.02567709025890139,
+    0.05686376151414639
+   ],
+   "deficit_mean": 0.004850870309784951,
+   "reviews": 3.825,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.05,
+   "review": "record audit",
+   "rho": 0.2,
+   "sd_rev": 0.01,
+   "margin": 0.04,
+   "mean": 31.2740000000001,
+   "excess": 35.29840145938054,
+   "premature": 0.0,
+   "premature_ci95": [
+    0.0,
+    0.006361933328210577
+   ],
+   "deficit_mean": 0.0,
+   "reviews": 5.073333333333333,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.05,
+   "review": "record audit",
+   "rho": 0.4,
+   "sd_rev": 0.01,
+   "margin": 0.02,
+   "mean": 27.703833333333407,
+   "excess": 19.853052513177083,
+   "premature": 0.17833333333333334,
+   "premature_ci95": [
+    0.14977901229608517,
+    0.21098049814506367
+   ],
+   "deficit_mean": 0.006386136486942575,
+   "reviews": 3.4266666666666667,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.05,
+   "review": "record audit",
+   "rho": 0.4,
+   "sd_rev": 0.01,
+   "margin": 0.04,
+   "mean": 30.05550000000009,
+   "excess": 30.026894706862283,
+   "premature": 0.0033333333333333335,
+   "premature_ci95": [
+    0.00091457753841235,
+    0.012071609567610157
+   ],
+   "deficit_mean": 0.0021261087624863118,
+   "reviews": 4.548333333333333,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.05,
+   "review": "record audit",
+   "rho": 0.0,
+   "sd_rev": 0.02,
+   "margin": 0.02,
+   "mean": 29.45516666666675,
+   "excess": 27.429716848488496,
+   "premature": 0.058333333333333334,
+   "premature_ci95": [
+    0.0422392243817027,
+    0.08004715005821665
+   ],
+   "deficit_mean": 0.010236142305711226,
+   "reviews": 4.135,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.05,
+   "review": "record audit",
+   "rho": 0.0,
+   "sd_rev": 0.02,
+   "margin": 0.04,
+   "mean": 32.444166666666774,
+   "excess": 40.36080727382871,
+   "premature": 0.0,
+   "premature_ci95": [
+    0.0,
+    0.006361933328210577
+   ],
+   "deficit_mean": 0.0,
+   "reviews": 5.5633333333333335,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.05,
+   "review": "record audit",
+   "rho": 0.2,
+   "sd_rev": 0.02,
+   "margin": 0.02,
+   "mean": 28.467166666666746,
+   "excess": 23.15540525924924,
+   "premature": 0.14166666666666666,
+   "premature_ci95": [
+    0.11603954271575753,
+    0.17185317616946008
+   ],
+   "deficit_mean": 0.010619536649948788,
+   "reviews": 3.7383333333333333,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.05,
+   "review": "record audit",
+   "rho": 0.2,
+   "sd_rev": 0.02,
+   "margin": 0.04,
+   "mean": 30.926333333333428,
+   "excess": 33.794316780710986,
+   "premature": 0.02,
+   "premature_ci95": [
+    0.011477064060296744,
+    0.03463039193478542
+   ],
+   "deficit_mean": 0.008155595258164033,
+   "reviews": 4.92,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.05,
+   "review": "record audit",
+   "rho": 0.4,
+   "sd_rev": 0.02,
+   "margin": 0.02,
+   "mean": 27.507333333333403,
+   "excess": 19.002949044264604,
+   "premature": 0.27666666666666667,
+   "premature_ci95": [
+    0.24237779390505743,
+    0.31379720298154334
+   ],
+   "deficit_mean": 0.011661446890405576,
+   "reviews": 3.348333333333333,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.05,
+   "review": "record audit",
+   "rho": 0.4,
+   "sd_rev": 0.02,
+   "margin": 0.04,
+   "mean": 29.71966666666675,
+   "excess": 28.57400370613401,
+   "premature": 0.06,
+   "premature_ci95": [
+    0.043651173894321854,
+    0.08194732743450348
+   ],
+   "deficit_mean": 0.010688480007276124,
+   "reviews": 4.383333333333334,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.05,
+   "review": "record audit",
+   "rho": 0.0,
+   "sd_rev": 0.03,
+   "margin": 0.02,
+   "mean": 29.29900000000008,
+   "excess": 26.7541045072069,
+   "premature": 0.125,
+   "premature_ci95": [
+    0.10089934847090012,
+    0.15387210152525785
+   ],
+   "deficit_mean": 0.013621072696154061,
+   "reviews": 4.0616666666666665,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.05,
+   "review": "record audit",
+   "rho": 0.0,
+   "sd_rev": 0.03,
+   "margin": 0.04,
+   "mean": 32.16716666666677,
+   "excess": 39.162442587371984,
+   "premature": 0.025,
+   "premature_ci95": [
+    0.015207702971629591,
+    0.040836133690170466
+   ],
+   "deficit_mean": 0.017268807741530914,
+   "reviews": 5.445,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.05,
+   "review": "record audit",
+   "rho": 0.2,
+   "sd_rev": 0.03,
+   "margin": 0.02,
+   "mean": 28.34433333333341,
+   "excess": 22.624000461464266,
+   "premature": 0.21833333333333332,
+   "premature_ci95": [
+    0.18712583322652382,
+    0.25312472254836815
+   ],
+   "deficit_mean": 0.015027900370877041,
+   "reviews": 3.6766666666666667,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.05,
+   "review": "record audit",
+   "rho": 0.2,
+   "sd_rev": 0.03,
+   "margin": 0.04,
+   "mean": 30.80966666666676,
+   "excess": 33.28959037847288,
+   "premature": 0.06666666666666667,
+   "premature_ci95": [
+    0.04933734543081517,
+    0.08950966345363401
+   ],
+   "deficit_mean": 0.013083699746988262,
+   "reviews": 4.848333333333334,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.05,
+   "review": "record audit",
+   "rho": 0.4,
+   "sd_rev": 0.03,
+   "margin": 0.02,
+   "mean": 27.38100000000007,
+   "excess": 18.45640245441249,
+   "premature": 0.3333333333333333,
+   "premature_ci95": [
+    0.29677866858092095,
+    0.37200864252848265
+   ],
+   "deficit_mean": 0.01664561391624616,
+   "reviews": 3.283333333333333,
+   "not_accepted": 0
+  },
+  {
+   "sd_team": 0.05,
+   "review": "record audit",
+   "rho": 0.4,
+   "sd_rev": 0.03,
+   "margin": 0.04,
+   "mean": 29.427166666666743,
+   "excess": 27.308582511951318,
+   "premature": 0.13166666666666665,
+   "premature_ci95": [
+    0.10693869355588415,
+    0.16108126399589767
+   ],
+   "deficit_mean": 0.013176416668148427,
+   "reviews": 4.246666666666667,
+   "not_accepted": 0
+  }
+ ],
+ "ref_mean": 23.114833333333372
+}

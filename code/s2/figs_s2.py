@@ -22,7 +22,7 @@ ax.set_ylim(-0.6, 1.5); ax.set_xlim(0, 9.4); ax.set_xlabel("Roll-axis gain margi
 for x in (2, 4, 6, 8): ax.axvline(x, color="#E6E6E6", lw=0.8, zorder=0)
 fig.tight_layout(); fig.savefig("S2_Fig1.png"); plt.close(fig)
 
-# S2-2: event dates and selected documents ([14], [61], [57])
+# S2-2: event dates and selected documents ([14], [63], [59])
 rows = [("First-flight mishap", dt.date(2001, 6, 2), dt.date(2003, 5, 8)),
         ("Actuator test-setup incident", dt.date(2004, 2, 11), dt.date(2004, 2, 17)),
         ("Return-to-flight mission", dt.date(2004, 3, 27), dt.date(2004, 4, 7))]

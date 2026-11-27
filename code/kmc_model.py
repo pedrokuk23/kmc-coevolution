@@ -134,7 +134,8 @@ def make_dp_policy(g, pol, Q):
 
 
 def policy_analysis_first(K, M, hist, p=P, tgt=TARGET, eps=0.10):
-    """Vee-like: analyse until simulation saturates, then test; separate-effects only if both stall."""
+    """Vee-like: simulate until the simulation rate falls below eps * r_S (or K reaches K_req), then integrated testing;
+    no separate-effects testing."""
     if K < tgt[0] and rates(K, M, "S", p)[0] > eps * p["rS"]:
         return "S"
     return "T"
@@ -218,7 +219,7 @@ def policy_coupled(K, M, hist, p=P, tgt=TARGET, dc=0.1):
         pr = min(h * dc, 1)
         ok = phi(min(K + fk * dc, 1), min(M + fm * dc, 1), p, tgt)
         bad = phi(max(K - p["dK"], 0), max(M - p["dM"], 0), p, tgt)
-        # convert rework BU into phi units using the current best progress rate
+        # expected decrease of phi per expected BU spent (step cost plus expected rework)
         dphi = f0 - ((1 - pr) * ok + pr * bad)
         rate = dphi / (dc + pr * p["rework"])
         if rate > sb: best, sb = a, rate
@@ -227,6 +228,8 @@ def policy_coupled(K, M, hist, p=P, tgt=TARGET, dc=0.1):
 
 def policy_procedure(K, M, hist, p=P, tgt=TARGET, haz_max=0.05, wait_haz=False):
     """Headroom procedure (Table 6, steps 3-4): maturity gap + knowledge headroom (K >= K_need) + exposure limit.
+    Precondition: the target is feasible (K_need(p, tgt) finite, i.e. m_b + m_l >= M_req); this function only selects
+    the next activity and does not stop an infeasible project, so check feasibility before calling it.
     The last branch is the fallback of step 6 (state in X_f, confirmation failed): an integrated test if admissible,
     otherwise (hard limit) the most productive admissible knowledge-building activity."""
     gK, gM = max(tgt[0] - K, 0), max(tgt[1] - M, 0)

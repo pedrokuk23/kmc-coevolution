@@ -477,37 +477,55 @@
    "mean": 22.232800000000044,
    "p90": 26.200000000000074,
    "shocks": 0.4,
-   "nr": 0.0
+   "nr": 0.0,
+   "runs": 1000,
+   "over_budget_30": 57,
+   "over_budget_30_share": 0.057
   },
   "Headroom procedure": {
    "mean": 22.31120000000005,
    "p90": 26.400000000000077,
    "shocks": 0.386,
-   "nr": 0.0
+   "nr": 0.0,
+   "runs": 1000,
+   "over_budget_30": 48,
+   "over_budget_30_share": 0.048
   },
   "Analysis-first": {
    "mean": 107.36449999999851,
    "p90": 200.09999999999573,
    "shocks": 17.65,
-   "nr": 0.151
+   "nr": 0.151,
+   "runs": 1000,
+   "over_budget_30": 977,
+   "over_budget_30_share": 0.977
   },
   "Test-first": {
    "mean": 200.79339999999746,
    "p90": 201.79999999999757,
    "shocks": 64.632,
-   "nr": 1.0
+   "nr": 1.0,
+   "runs": 1000,
+   "over_budget_30": 1000,
+   "over_budget_30_share": 1.0
   },
   "Fixed alternation": {
    "mean": 37.69830000000025,
    "p90": 51.40000000000041,
    "shocks": 1.493,
-   "nr": 0.0
+   "nr": 0.0,
+   "runs": 1000,
+   "over_budget_30": 745,
+   "over_budget_30_share": 0.745
   },
   "Naive slope": {
    "mean": 200.89259999999817,
    "p90": 201.89999999999804,
    "shocks": 73.856,
-   "nr": 1.0
+   "nr": 1.0,
+   "runs": 1000,
+   "over_budget_30": 1000,
+   "over_budget_30_share": 1.0
   }
  },
  "run": {

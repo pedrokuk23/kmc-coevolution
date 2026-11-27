@@ -3,8 +3,8 @@ import numpy as np, json
 from scipy.optimize import least_squares
 n = np.array([0, 1, 2, 3, 5, 10]); p = np.array([0.134, 0.070, 0.048, 0.036, 0.024, 0.013])  # Cross & Vesely 2018, Table 4
 K0, c = 0.15, 2.0
-lc = -np.log(1 - 8 / 11) / (1 - K0) ** 2            # FAA 2005: inexperienced developers 8/11 first-flight failures
-Kexp = 1 - np.sqrt(-np.log(1 - 5 / 18) / lc)        # experienced developers 5/18
+lc = -np.log(1 - 8 / 11) / (1 - K0) ** 2            # FAA 2005: operators without a prior success, 8 failures in 11 attempts
+Kexp = 1 - np.sqrt(-np.log(1 - 5 / 18) / lc)        # experienced developers, 5 failures in 18 attempts
 u = np.sqrt(-np.log(1 - p) / lc)
 def sim(q, g, u0, N=10):
     us = [u0]
